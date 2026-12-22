@@ -48,7 +48,9 @@ export function cleanPath(state: State, raw: string): string | null {
 
 export function cleanTarget(state: State, raw: string): string | null {
   const path = cleanPath(state, raw);
-  return path && !isExcluded(state, path) && !isSource(state, path) ? path : null;
+  // Der Papierkorb ist kein Ordner. Dorthin kommt eine Datei nur über „Verwerfen“.
+  if (!path || isInside(path, "Papierkorb")) return null;
+  return !isExcluded(state, path) && !isSource(state, path) ? path : null;
 }
 
 export function validName(name: string) {
@@ -256,7 +258,7 @@ export function acceptSuggestions(state: State, raw: RawSuggestion[], rebuild: b
   };
 }
 
-export function setTarget(state: State, fileId: string, raw: string): State | null {
+export function setTarget(state: State, fileId: string, raw: string, reason = "Von dir gewählt."): State | null {
   const file = fileById(state, fileId);
   const target = cleanTarget(state, raw);
   if (!file || !target || !visible(state, file)) return null;
@@ -266,7 +268,7 @@ export function setTarget(state: State, fileId: string, raw: string): State | nu
     fileId,
     action: "verschieben",
     target,
-    reason: "Von dir gewählt.",
+    reason,
     confidence: "sicher",
     selected: true,
     rebuild: old?.rebuild ?? false,
@@ -460,7 +462,9 @@ export function applyChatAction(state: State, action: ChatAction): { state: Stat
       return null; // braucht eine eigene Anfrage, erledigt die Oberfläche
     case "ziel_aendern": {
       const file = fileById(state, action.fileId);
-      const next = setTarget(state, action.fileId, action.folder);
+      const current = state.suggestions.find((s) => s.fileId === action.fileId)?.target;
+      if (current && current === cleanTarget(state, action.folder)) return null; // nichts zu ändern
+      const next = setTarget(state, action.fileId, action.folder, "Im Chat geändert.");
       if (!next || !file) return { state, text: "Nicht ausgeführt: Datei oder Zielordner ist nicht zulässig." };
       return {
         state: next,

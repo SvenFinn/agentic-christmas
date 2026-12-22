@@ -114,7 +114,7 @@ export function OrganizerApp() {
   function send(text: string) {
     update((s) => ({ ...s, chat: [...s.chat, { role: "user", text }] }));
     ask("chat", ({ reply, actions }) => {
-      update((s) => ({ ...s, chat: [...s.chat, { role: "assistant", text: reply }] }));
+      if (reply.trim()) update((s) => ({ ...s, chat: [...s.chat, { role: "assistant", text: reply }] }));
       for (const action of actions) {
         const result = applyChatAction(store.get(), action);
         if (result) update(() => ({ ...result.state, chat: [...result.state.chat, { role: "app", text: result.text }] }));

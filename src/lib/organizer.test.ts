@@ -42,7 +42,7 @@ describe("Vorschläge", () => {
     expect(all.suggestions.filter((x) => x.action === "verwerfen").map((x) => x.fileId)).toEqual([DUP]);
   });
   test("unzulässige Ziele werden abgelehnt", () => {
-    for (const t of ["Privat/Arzt", "privat/arzt/x", "Downloads", "Downloads/x", "../x", "a:b", ""])
+    for (const t of ["Privat/Arzt", "privat/arzt/x", "Downloads", "Downloads/x", "../x", "a:b", "Papierkorb", "papierkorb/x", ""])
       expect(get(acceptSuggestions(s0, [raw(VL, t)], false), VL).target).toBe("");
   });
 });
@@ -136,6 +136,11 @@ describe("Chat und Vergleich", () => {
   test("Chat kann keine bereits einsortierte oder gesperrte Datei anfassen", () => {
     expect(setTarget(s0, OLD_CV, "Finanzen")).toBeNull();
     expect(applyChatAction(s0, { type: "ziel_aendern", fileId: SCAN, folder: "Privat/Arzt" })!.state).toBe(s0);
+  });
+  test("Chat kann ein Duplikat nicht am Klick vorbei in den Papierkorb legen", () => {
+    const s = acceptSuggestions(s0, RAW, false);
+    expect(applyChatAction(s, { type: "ziel_aendern", fileId: DUP, folder: "Papierkorb" })!.state).toBe(s);
+    expect(applyChatAction(s, { type: "ziel_aendern", fileId: VL, folder: "Uni/Analysis" })).toBeNull();
   });
   test("unbekannte Aktionen fallen weg", () =>
     expect(parseResponse("chat", '{"reply":"ok","actions":[{"type":"loeschen","fileId":"d1","folder":""}]}')).toEqual({

@@ -45,7 +45,8 @@ const PROMPTS: Record<AgentRequest["kind"], string> = {
 Gib höchstens 10 Regeln zurück. "pattern" beschreibt kurz die Art der Dateien (höchstens 8 Wörter), "target" ist genau ein Ordner aus "folders".`,
   suggest: `Schlage für jede Datei aus "files" genau einen Zielordner vor.
 - Nimm einen Ordner aus "folders", möglichst den genauesten. Beachte "rules".
-- Nur wenn keiner passt, schlage einen neuen, allgemein benannten Ordner vor, der zur Benennung der vorhandenen passt.
+- Ein Sammelordner wie "Privat" oder ein Hauptordner ohne klaren Bezug zählt nicht als passend.
+- Zeigt der Dateiname ein klares Thema, für das kein Ordner passt, schlage einen neuen, allgemein benannten Ordner vor, der zur Benennung der vorhandenen passt.
 - "confidence" ist "unsicher", wenn der Dateiname nicht klar zeigt, wohin die Datei gehört.
 - "reason": ein kurzer Satz.`,
   rebuild: `Der Nutzer möchte seine Ordnerstruktur neu aufbauen. Entwirf eine klare, flache Struktur mit höchstens 2 Ebenen und 5 bis 8 Hauptordnern.
@@ -59,8 +60,9 @@ Gib für jede Datei aus "files" genau einen Zielordner in der neuen Struktur zur
 - ordner_anlegen: neuen Ordner anlegen (folder)
 - ordner_ausschliessen: Ordner sperren, sodass er nicht mehr gelesen wird (folder)
 - rueckgaengig: Verschiebung einer Datei (fileId) oder den letzten Durchgang (fileId leer) zurücknehmen
-Nicht benötigte Felder bleiben "". Ohne Handlungswunsch ist "actions" leer.
-Du kannst keine Dateien verschieben oder löschen. Vorschläge bestätigt der Nutzer per Klick; sage das, wenn er dich darum bittet.
+"reply" enthält immer mindestens einen Satz. Nicht benötigte Felder in "actions" bleiben "". Ohne Handlungswunsch ist "actions" leer.
+Du kannst keine Dateien verschieben oder löschen. Bittet der Nutzer darum, löse keine Aktion aus und sage, dass er die Vorschläge per Klick bestätigen oder Duplikate per Klick verwerfen kann.
+Nutze ziel_aendern nur, wenn der Nutzer für eine Datei ein anderes Ziel nennt. "Papierkorb" ist kein Ordner.
 Die App prüft jede Aktion und meldet das Ergebnis selbst. Formuliere daher als Absicht, nicht als erledigt.
 Nenne dem Nutzer Dateinamen, nie die fileId.
 "suggestions" sind offene Vorschläge, "moves" bereits ausgeführte Verschiebungen.`,

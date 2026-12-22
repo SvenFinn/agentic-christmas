@@ -51,7 +51,7 @@ Die App sagt das mit Grund und bietet „Erneut versuchen“ an. Vorbereitete Er
 
 Zwei Eigenschaften von Groq prägen den Aufbau (Doku, Stand 22.12.2026):
 
-- Die Doku nennt für das Modell 10 Anfragen pro Minute und 100 pro Tag, wahrscheinlich für den Gratis-Tarif. Deshalb geht eine Anfrage für alle Dateien zusammen raus.
+- Die Doku nennt für das Modell 10 Anfragen pro Minute und 100 pro Tag, dazu 8.000 Tokens pro Minute. Das Token-Limit haben wir im Test erreicht. Deshalb geht eine Anfrage für alle Dateien zusammen raus.
 - Das feste Antwortformat lässt sich nicht mit Tool-Aufrufen oder Streaming kombinieren. Der Chat liefert deshalb Text und gewünschte Aktionen in einer Antwort.
 
 ## Geänderte Regeln in AGENTS.md
