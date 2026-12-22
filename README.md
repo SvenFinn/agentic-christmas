@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# File-Organizer
 
-## Getting Started
+Ein Agent, der lose Dateien in deine vorhandenen Ordner einsortiert. Dieses Repo enthält ein Mockup aus einem dreistündigen Mini-Hackathon: Die Dateien sind erfunden, die KI ist echt. Auf deine Festplatte greift die App nicht zu.
 
-First, run the development server:
+## Starten
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. `bun install`
+2. Im Projektordner eine Datei `.env.local` mit deinem [Groq-Key](https://console.groq.com/keys) anlegen:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```
+   GROQ_API_KEY=dein_key
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. `bun dev` und <http://localhost:3000> öffnen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ohne Key startet die App auch, meldet dann aber, dass Groq nicht erreichbar ist.
 
-## Learn More
+## Vorführung
 
-To learn more about Next.js, take a look at the following resources:
+1. „Alte Struktur beibehalten“ wählen, Quellordner und Ausschlüsse prüfen, Regeln erkennen lassen.
+2. Vorschläge ansehen: Namenskonflikt beim Lebenslauf, Duplikat beim Analysis-Skript, neuer Ordner für den Fahrradpass.
+3. Vorschau öffnen, bestätigen und im Verlauf rückgängig machen.
+4. Im Chat ein Ziel ändern, z. B. „Leg scan_0093.pdf in Finanzen“.
+5. Neu starten und den Auto-Modus oder „Komplett neu aufbauen“ zeigen.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+„Neu starten“ setzt die Demo jederzeit zurück.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Mehr
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Entscheidungen](docs/ENTSCHEIDUNGEN.md) und [Plan](docs/PLAN.md)
+- [Glossar](GLOSSARY.md), [Interviews](interviews.md), [Features](Features.md)
+- Prüfen: `bun test`, `bun run lint`, `bun run build`

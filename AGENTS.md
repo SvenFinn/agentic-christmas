@@ -6,17 +6,21 @@ Hackathon-Projekt: ein Agent, der lose Dateien (z. B. aus Downloads) in die vorh
 
 Diese Regeln beschreiben, wie sich der File-Organizer, also die App, die wir bauen, gegenüber den Dateien seiner Nutzer verhält. Sie gelten nicht für Coding-Agenten (Claude Code, Codex usw.), die an diesem Repo arbeiten: Diese dürfen Projektdateien normal anlegen, ändern, verschieben und löschen, müssen die Regeln aber im Code umsetzen.
 
-- Dateien nie ohne Bestätigung verschieben. Erst einen Zielordner mit kurzer Begründung vorschlagen.
-- Dateien nie selbst löschen. Duplikate und veraltete Versionen nur anzeigen.
+- Erst einen Zielordner mit kurzer Begründung vorschlagen, dann nach Bestätigung verschieben. Das ist der Standard.
+- Nur im ausdrücklich eingeschalteten Auto-Modus dürfen sichere Vorschläge ohne Bestätigung verschoben werden. Unsichere Vorschläge, neue Ordner, Namenskonflikte, Duplikate und ein Neuaufbau warten immer auf Bestätigung.
+- Dateien nie endgültig löschen. Identische Dateien dürfen nach einem Klick in den Papierkorb der App, veraltete Versionen nur anzeigen.
+- Dateien nie überschreiben. Bei gleichem Namen und anderem Inhalt beide umbenennen.
 - Jede Verschiebung muss rückgängig gemacht werden können (Undo).
-- Vorhandene Ordnerstruktur nutzen, keine neue aufzwingen.
+- Vorhandene Ordnerstruktur nutzen, keine neue aufzwingen. Einen Neuaufbau gibt es nur, wenn der Nutzer ihn ausdrücklich wählt.
 - Von Nutzern ausgeschlossene Ordner weder lesen noch verändern.
-- Dateiinhalte nicht ungefragt an ein Cloud-Modell senden. Standard sind nur Dateiname, Typ und Datum.
+- Dateiinhalte nicht ungefragt an ein Cloud-Modell senden. Standard sind nur Dateiname, Typ, Datum und Ordnernamen, nichts davon aus ausgeschlossenen Ordnern.
 
 ## Technik (für die Entwicklung)
 
 - Next.js 16 mit App Router, Code liegt in `src/app`.
-- Bun statt npm: `bun install`, `bun dev`, `bun run build`, `bun run lint`.
+- Bun statt npm: `bun install`, `bun dev`, `bun run build`, `bun run lint`, `bun test`.
+- Das Mockup arbeitet nur mit simulierten Dateien. Regeln für Verschieben, Undo und Datenschutz liegen in `src/lib/organizer.ts` und sind getestet.
+- Begriffe stehen in `GLOSSARY.md`, Entscheidungen in `docs/ENTSCHEIDUNGEN.md`, das weitere Vorgehen in `docs/PLAN.md`.
 
 ## Zusammenarbeit (für Team und Coding-Agenten)
 
