@@ -2,7 +2,9 @@
 
 Hackathon-Projekt: ein Agent, der lose Dateien (z. B. aus Downloads) in die vorhandene Ordnerstruktur der Nutzer einsortiert. Grundlage sind die Interviews in `interviews.md`.
 
-## Feste Regeln für den Agenten
+## Produktanforderungen: Verhalten des File-Organizers
+
+Diese Regeln beschreiben, wie sich der File-Organizer, also die App, die wir bauen, gegenüber den Dateien seiner Nutzer verhält. Sie gelten nicht für Coding-Agenten (Claude Code, Codex usw.), die an diesem Repo arbeiten: Diese dürfen Projektdateien normal anlegen, ändern, verschieben und löschen, müssen die Regeln aber im Code umsetzen.
 
 - Dateien nie ohne Bestätigung verschieben. Erst einen Zielordner mit kurzer Begründung vorschlagen.
 - Dateien nie selbst löschen. Duplikate und veraltete Versionen nur anzeigen.
@@ -11,12 +13,12 @@ Hackathon-Projekt: ein Agent, der lose Dateien (z. B. aus Downloads) in die vorh
 - Von Nutzern ausgeschlossene Ordner weder lesen noch verändern.
 - Dateiinhalte nicht ungefragt an ein Cloud-Modell senden. Standard sind nur Dateiname, Typ und Datum.
 
-## Technik
+## Technik (für die Entwicklung)
 
 - Next.js 16 mit App Router, Code liegt in `src/app`.
 - Bun statt npm: `bun install`, `bun dev`, `bun run build`, `bun run lint`.
 
-## Zusammenarbeit
+## Zusammenarbeit (für Team und Coding-Agenten)
 
 - Code auf einem eigenen Branch entwickeln und per PR nach `main` bringen. Kleine Doku-Änderungen dürfen direkt auf `main`.
 - Vor dem Arbeiten `git pull`. Dateien nicht über die GitHub-Website hochladen, das überschreibt Änderungen anderer.
