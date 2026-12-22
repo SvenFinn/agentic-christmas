@@ -1,3 +1,26 @@
+# Projekt: File-Organizer
+
+Hackathon-Projekt: ein Agent, der lose Dateien (z. B. aus Downloads) in die vorhandene Ordnerstruktur der Nutzer einsortiert. Grundlage sind die Interviews in `interviews.md`.
+
+## Feste Regeln für den Agenten
+
+- Dateien nie ohne Bestätigung verschieben. Erst einen Zielordner mit kurzer Begründung vorschlagen.
+- Dateien nie selbst löschen. Duplikate und veraltete Versionen nur anzeigen.
+- Jede Verschiebung muss rückgängig gemacht werden können (Undo).
+- Vorhandene Ordnerstruktur nutzen, keine neue aufzwingen.
+- Von Nutzern ausgeschlossene Ordner weder lesen noch verändern.
+- Dateiinhalte nicht ungefragt an ein Cloud-Modell senden. Standard sind nur Dateiname, Typ und Datum.
+
+## Technik
+
+- Next.js 16 mit App Router, Code liegt in `src/app`.
+- Bun statt npm: `bun install`, `bun dev`, `bun run build`, `bun run lint`.
+
+## Zusammenarbeit
+
+- Code auf einem eigenen Branch entwickeln und per PR nach `main` bringen. Kleine Doku-Änderungen dürfen direkt auf `main`.
+- Vor dem Arbeiten `git pull`. Dateien nicht über die GitHub-Website hochladen, das überschreibt Änderungen anderer.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
