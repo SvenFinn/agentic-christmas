@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { parseRequest, parseResponse } from "./agent";
 import { initialState } from "./demo-data";
 import {
-  acceptSuggestions, applyChatAction, buildRequest, diffLines, excludeFolder, execute, executeAuto,
+  acceptSuggestions, addTestFile, applyChatAction, buildRequest, diffLines, excludeFolder, execute, executeAuto,
   fileById, looseFiles, needsConfirmation, setTarget, undo, versionPairs,
 } from "./organizer";
 import type { RawSuggestion, State } from "./types";
@@ -124,6 +124,29 @@ describe("Datenschutz", () => {
     const r = parseRequest({ kind: "suggest", files: [{ id: "1", name: "a", content: "geheim" }], folders: [], rules: [] });
     expect(JSON.stringify(r)).not.toContain("geheim");
     expect(parseRequest({ kind: "x" })).toBeNull();
+  });
+});
+
+describe("Testdateien", () => {
+  const input = { name: "Mietvertrag.pdf", folder: "Downloads", content: "", modified: "2026-12-22" };
+  const add = (s: State, change = {}) => addTestFile(s, { ...input, ...change });
+  test("neue Dateien sind lose, eindeutig und gehen ohne Inhalt an Groq", () => {
+    const s = add(add(s0) as State, { name: "Zweite.pdf", content: "" }) as State;
+    const added = s.files.slice(-2);
+    expect(new Set(s.files.map((f) => f.id)).size).toBe(s.files.length);
+    expect(added[0].content).not.toBe(added[1].content);
+    expect(looseFiles(s).length).toBe(looseFiles(s0).length + 2);
+    const json = JSON.stringify(buildRequest(add(s0, { content: "streng geheim" }) as State, "suggest"));
+    expect(json).toContain("Mietvertrag.pdf");
+    expect(json).not.toContain("streng geheim");
+  });
+  test("gleicher Inhalt ergibt ein Duplikat", () => {
+    const s = add(s0, { content: "Vorlesung 6" }) as State;
+    expect(get(acceptSuggestions(s, [], false), s.files.at(-1)!.id).action).toBe("verwerfen");
+  });
+  test("ungültige Angaben werden abgelehnt", () => {
+    for (const change of [{ name: " " }, { name: "a/b.pdf" }, { name: "lebenslauf.pdf" }, { folder: "Privat/Arzt" }, { folder: "Gibt es nicht" }])
+      expect(typeof add(s0, change)).toBe("string");
   });
 });
 

@@ -16,6 +16,7 @@ import {
 } from "@/lib/organizer";
 import { createStore } from "@/lib/store";
 import type { AgentRequest, AgentResponse, Mode } from "@/lib/types";
+import { AddFile } from "./add-file";
 import { Chat } from "./chat";
 import { FolderTree } from "./folder-tree";
 import { Setup } from "./setup";
@@ -191,8 +192,9 @@ export function OrganizerApp() {
       ) : (
         <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[17rem_minmax(0,1fr)_20rem] lg:grid-rows-[minmax(0,1fr)]">
           <section aria-label="Ordner" className="flex min-h-0 flex-col border-b border-line lg:border-b-0 lg:border-r">
-            <div className="border-b border-line p-2.5">
+            <div className="space-y-2 border-b border-line p-2.5">
               <input type="search" className="field w-full" aria-label="Dateien nach Namen filtern" placeholder="Dateien filtern" value={filter} onChange={(e) => setFilter(e.target.value)} />
+              <AddFile state={state} update={update} />
             </div>
             <div className="max-h-72 min-h-0 flex-1 overflow-y-auto p-2 lg:max-h-none">
               <FolderTree

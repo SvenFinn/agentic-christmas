@@ -453,6 +453,32 @@ export function includeFolder(state: State, path: string): State {
   return refresh({ ...state, excluded: state.excluded.filter((e) => e !== path) });
 }
 
+// ---------- Testdateien für die Demo ----------
+
+/** Legt eine erfundene Datei an. Gibt bei ungültigen Angaben eine Fehlermeldung zurück. */
+export function addTestFile(
+  state: State,
+  input: { name: string; folder: string; content: string; modified: string },
+): State | string {
+  const name = input.name.trim();
+  if (!validName(name)) return "Dieser Dateiname ist nicht erlaubt.";
+  if (!state.folders.includes(input.folder) || isExcluded(state, input.folder))
+    return "Diesen Ordner gibt es nicht oder er ist ausgeschlossen.";
+  if (state.files.some((f) => !f.trashed && same(f.folder, input.folder) && same(f.name, name)))
+    return "In diesem Ordner gibt es schon eine Datei mit diesem Namen.";
+  const counter = state.counter + 1;
+  const file: DemoFile = {
+    id: `t${counter}`,
+    name,
+    folder: input.folder,
+    modified: input.modified,
+    // Ohne eigenen Inhalt wären zwei leere Testdateien Duplikate.
+    content: input.content.trim() || `[Testdatei ${counter}]`,
+    trashed: false,
+  };
+  return refresh({ ...state, counter, files: [...state.files, file] });
+}
+
 // ---------- Chat-Aktionen ----------
 
 /** Führt nur erlaubte Aktionen aus. Verschieben gehört bewusst nicht dazu. */

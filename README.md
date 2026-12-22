@@ -43,9 +43,10 @@ Du brauchst [Bun](https://bun.sh) und einen [Groq-Key](https://console.groq.com/
 2. Vorschläge ansehen: Namenskonflikt beim Lebenslauf, Duplikat beim Analysis-Skript, meist ein neuer Ordner für den Fahrradpass.
 3. Vorschau öffnen, bestätigen und im Verlauf rückgängig machen.
 4. Im Chat ein Ziel ändern, z. B. „Leg scan_0093.pdf in Finanzen“.
-5. Neu starten und den Auto-Modus oder „Komplett neu aufbauen“ zeigen.
+5. Links über „Testdatei hinzufügen“ einen Dateinamen aus dem Publikum ergänzen und neue Vorschläge erstellen.
+6. Neu starten und den Auto-Modus oder „Komplett neu aufbauen“ zeigen.
 
-„Neu starten“ oder Neuladen setzt die Demo zurück. Die Antworten kommen von einem echten Modell und können jedes Mal etwas anders ausfallen.
+„Neu starten“ oder Neuladen setzt die Demo zurück, auch hinzugefügte Testdateien. Dauerhafte Beispiele stehen in `src/lib/demo-data.ts`. Die Antworten kommen von einem echten Modell und können jedes Mal etwas anders ausfallen.
 
 ## Datenschutz
 
