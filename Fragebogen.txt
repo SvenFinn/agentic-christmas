@@ -14,6 +14,22 @@ Antworten
 4. Kein fester Zeitpunkt --> Wenn dann erst, wenn es bereits zu spät ist? Notwendigkeit / Notwendiges übel
 5. Krankenkasse, Bewerbungen, Bisschen was von allem, Fotos -> Volle Anschrift als privat, (Offizielles, volle Name, etc.)
 
+Antworten:
+1. klassische ordnerstruktur, wenn verschiedene Projekte programmieraufgaben bilder usw. auf Desktop breit gestreut nach Themen Kategorie geteilt. in Ordnern gibt es unterordner, Datum im foldername zum sortieren, allgemeinere daten wie bilder werden nach Datum sortiert. Titel von Dokumenten und ordnername zum sortieren.
+2. Sehr selten, einmal in 2-3 Monaten schau mal drüber, was ist veraltet und muss weg, was ist wichtiger und muss eher hoch.
+Speicherplatz leer dann als trigger, kam aber eher selten vor.
+3. Projektdaten auf Home, Dokumente Desktop, Nextcloud auf geteilten Ordnern, wie destop auch in ordnerstruktur aufgebaut.
+4. großes üproblem und nervig, auf dauer schwierig überlick zu behalten, genre doppelte backups -> machen aber schwierig was der aktuelle stand ist und was veraltet ist, deswegen auch alle 2 Monate weil großer aufwand
+5. wichtige Dokumente, private Arzt usw lokal auf eigneer Festplatte nicht auf Cloud. allgemeine sachen wie studiendaten liegen dopplet auf next Cloud und Desktop syncronisiert. private ordner in dnene die sachen sind die streng getrennt weren unteranderem private Folder wo man konkret hinnavigieren muss, rest auf Desktop.
+
+
+Antworten:
+1. Dokumentenrodner hierarchisch aufgebaut, nach Hierarchie. ein alles dann aufbau in unterordner
+2. Jeden Tag, Papierkorb leeren, mind. einmal die Woche schauen welche Dateien veraltet sind, ggf auch löschen
+3. auf rechner lokal, und OneDrive als mirror
+4. oft nervig, hoher manueller aufwand, es fühlt sich gut an wenn man es gemacht hat
+5. alles mögliche, privates unisachen - Vorlesungen, bankdaten, recoverykeys, eigene Projekte - brainstormingsachen, Bewerbung
+
 
 File-Organizer
 
